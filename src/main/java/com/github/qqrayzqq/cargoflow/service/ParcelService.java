@@ -24,6 +24,6 @@ public class ParcelService {
         Shipment shipment = shipmentRepository.findById(shipmentId).orElseThrow(() -> new NotFoundException("Shipment not found"));
         User user = userRepository.findByUsername(username).orElseThrow(() -> new NotFoundException("User not found"));
         if(!shipment.getShipper().equals(user)) throw new ForbiddenException("You don't have access to this shipment");
-        return shipment.getParcels();
+        return parcelRepository.findByShipmentId(shipmentId);
     }
 }

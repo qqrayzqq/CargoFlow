@@ -17,6 +17,7 @@ public class ShipmentEventRepository {
     public List<ShipmentEvent> findByShipmentId(Long shipmentId){
         return dsl.selectFrom(SHIPMENT_EVENTS)
                 .where(SHIPMENT_EVENTS.SHIPMENT_ID.eq(shipmentId))
+                .orderBy(SHIPMENT_EVENTS.CREATED_AT.asc(), SHIPMENT_EVENTS.ID.asc())
                 .fetchInto(ShipmentEvent.class);
     }
 

@@ -2,6 +2,7 @@ package com.github.qqrayzqq.cargoflow.service;
 
 import com.github.qqrayzqq.cargoflow.domain.Carrier;
 import com.github.qqrayzqq.cargoflow.domain.Shipment;
+import com.github.qqrayzqq.cargoflow.domain.ShipmentEvent;
 import com.github.qqrayzqq.cargoflow.domain.User;
 import com.github.qqrayzqq.cargoflow.domain.enums.ShipmentStatus;
 import com.github.qqrayzqq.cargoflow.dto.address.AddressDto;
@@ -106,6 +107,21 @@ class ShipmentServiceTest {
             Shipment result = shipmentService.getShipmentByTrackingNumber("2H2932W8283N");
 
             assertEquals(1L, result.getId());
+        }
+
+        @Test
+        void shouldLoadStoredEventsForPublicTracking() {
+            Shipment shipment = new Shipment();
+            shipment.setId(42L);
+            ShipmentEvent event = new ShipmentEvent();
+            event.setId(7L);
+            event.setStatus(ShipmentStatus.CREATED);
+            when(shipmentRepository.findByTrackingNumber("AB123")).thenReturn(Optional.of(shipment));
+            when(shipmentEventRepository.findByShipmentId(42L)).thenReturn(List.of(event));
+
+            Shipment result = shipmentService.getShipmentByTrackingNumber("AB123");
+
+            assertEquals(List.of(event), result.getEvents());
         }
 
         @Test
