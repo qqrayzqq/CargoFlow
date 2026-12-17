@@ -37,7 +37,10 @@ public class ShipmentService {
     }
 
     public Shipment getShipmentByTrackingNumber(String trackingNumber){
-        return shipmentRepository.findByTrackingNumber(trackingNumber).orElseThrow(() -> new NotFoundException("Shipment not found"));
+        Shipment shipment = shipmentRepository.findByTrackingNumber(trackingNumber)
+                .orElseThrow(() -> new NotFoundException("Shipment not found"));
+        shipment.setEvents(shipmentEventRepository.findByShipmentId(shipment.getId()));
+        return shipment;
     }
 
     public List<Shipment> getMyShipments(String username){

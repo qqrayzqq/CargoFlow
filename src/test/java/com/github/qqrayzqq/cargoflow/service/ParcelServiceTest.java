@@ -47,10 +47,10 @@ class ParcelServiceTest {
         Shipment fakeShipment = new Shipment();
         fakeShipment.setId(1L);
         fakeShipment.setShipper(owner);
-        fakeShipment.setParcels(List.of(parcel));
 
         when(shipmentRepository.findById(1L)).thenReturn(Optional.of(fakeShipment));
         when(userRepository.findByUsername("john")).thenReturn(Optional.of(owner));
+        when(parcelRepository.findByShipmentId(1L)).thenReturn(List.of(parcel));
 
         List<Parcel> result = parcelService.getParcelsByShipmentId(1L, "john");
 
